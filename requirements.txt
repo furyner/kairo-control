@@ -1,0 +1,11 @@
+# Compatible with Python 3.14, using current PyPI releases.
+mcp>=1.20,<2
+python-dotenv>=1.0,<2
+
+# KAIRO Control v3
+psutil>=7,<8
+pywinauto>=0.6.9,<0.7
+playwright>=1.65,<2
+pytest>=9,<10
+pyautogui>=0.9.54,<1
+pyperclip>=1.11,<2

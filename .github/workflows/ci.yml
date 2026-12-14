@@ -1,0 +1,20 @@
+name: Windows regression
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: python -m pip install -r requirements.lock.txt
+      - run: npm ci
+      - run: python -m pytest -q tests/test_project_index.py tests/test_ts_index.py tests/test_ts_cache.py tests/test_ts_dependencies.py tests/test_dep_graph.py tests/test_market_validation.py tests/test_visual_diff.py tests/test_terminal_contract.py tests/test_pc_only_server.py
